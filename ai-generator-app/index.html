@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Image & Video Generator</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Image & Video Generator</h1>
+            <!-- <p>Create stunning visuals using AI models from Hugging Face</p> -->
+        </header>
+
+        <div class="main-content">
+            <div class="input-section">
+                <div class="mode-selector">
+                    <button id="imageMode" class="mode-btn active">Image Generation</button>
+                    <button id="videoMode" class="mode-btn">Video Generation</button>
+                </div>
+
+                <div class="prompt-area">
+                    <textarea id="promptInput" placeholder="Describe what you want to create..."></textarea>
+                    <div class="prompt-controls">
+                        <button id="generateBtn" class="generate-btn">Generate</button>
+                        <div class="settings">
+                            <label for="modelSelect">Model:</label>
+                            <select id="modelSelect">
+                                <option value="runwayml/stable-diffusion-v1-5">Stable Diffusion v1.5</option>
+                                <option value="stabilityai/stable-diffusion-2-1">Stable Diffusion 2.1</option>
+                                <option value="black-forest-labs/FLUX.1-schnell">FLUX.1 Schnell</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <div class="loading" id="loadingIndicator" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Generating your content... This may take a moment.</p>
+                </div>
+                
+                <div class="result-container" id="resultContainer">
+                    <div class="placeholder">
+                        <p>Your generated content will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h3>Generation History</h3>
+            <div class="history-list" id="historyList">
+                <!-- History items will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
