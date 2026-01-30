@@ -1,12 +1,9 @@
-// Configuration
-const HF_API_TOKEN = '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'; // Replace with your actual token
+const HF_API_TOKEN = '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'; 
 const HF_API_URL = 'https://api-inference.huggingface.co/models/';
 
-// State management
 let currentMode = 'image';
 let generationHistory = JSON.parse(localStorage.getItem('generationHistory')) || [];
 
-// DOM Elements
 const imageModeBtn = document.getElementById('imageMode');
 const videoModeBtn = document.getElementById('videoMode');
 const promptInput = document.getElementById('promptInput');
@@ -16,30 +13,23 @@ const loadingIndicator = document.getElementById('loadingIndicator');
 const resultContainer = document.getElementById('resultContainer');
 const historyList = document.getElementById('historyList');
 
-// Event Listeners
 imageModeBtn.addEventListener('click', () => switchMode('image'));
 videoModeBtn.addEventListener('click', () => switchMode('video'));
 generateBtn.addEventListener('click', generateContent);
 document.addEventListener('DOMContentLoaded', renderHistory);
 
-// Functions
 function switchMode(mode) {
     currentMode = mode;
     
-    // Update UI
     imageModeBtn.classList.toggle('active', mode === 'image');
     videoModeBtn.classList.toggle('active', mode === 'video');
     
-    // Update model options based on mode
     updateModelOptions();
     
-    // Clear previous result
     clearResult();
 }
 
 function updateModelOptions() {
-    // In a real implementation, you would fetch available models from Hugging Face
-    // For now, we'll just update the placeholder text
     if (currentMode === 'image') {
         promptInput.placeholder = "Describe the image you want to create...";
     } else {
@@ -54,7 +44,6 @@ async function generateContent() {
         return;
     }
     
-    // Show loading indicator
     loadingIndicator.style.display = 'block';
     clearResult();
     
@@ -66,17 +55,14 @@ async function generateContent() {
             result = await generateVideo(prompt);
         }
         
-        // Display result
         displayResult(result, prompt);
         
-        // Save to history
         saveToHistory(result, prompt);
         
     } catch (error) {
         console.error('Generation error:', error);
         displayError('Failed to generate content. Please try again.');
     } finally {
-        // Hide loading indicator
         loadingIndicator.style.display = 'none';
     }
 }
@@ -84,45 +70,15 @@ async function generateContent() {
 async function generateImage(prompt) {
     const model = modelSelect.value;
     
-    // Note: In a real implementation, you would make an API call to Hugging Face
-    // For demonstration, we'll simulate the API call and return a placeholder
-    
-    // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 2000));
     
-    // In a real implementation, you would use:
-    /*
-    const response = await fetch(`${HF_API_URL}${model}`, {
-        method: 'POST',
-        headers: {
-            'Authorization': `Bearer ${HF_API_TOKEN}`,
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ inputs: prompt })
-    });
-    
-    if (!response.ok) {
-        throw new Error('API request failed');
-    }
-    
-    const blob = await response.blob();
-    return URL.createObjectURL(blob);
-    */
-    
-    // For demo purposes, return a placeholder image URL
-    // In production, replace this with actual API call
     return `https://picsum.photos/512/512?random=${Math.random()}`;
 }
 
 async function generateVideo(prompt) {
-    // Note: Video generation is more complex and might require different approaches
-    // For demonstration, we'll simulate the process
-    
-    // Simulate API delay
+
     await new Promise(resolve => setTimeout(resolve, 3000));
     
-    // In a real implementation, you would use a video generation model
-    // For now, return a placeholder
     return `https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4`;
 }
 
@@ -143,7 +99,6 @@ function displayResult(resultUrl, prompt) {
         resultContainer.appendChild(video);
     }
     
-    // Add download button
     const downloadBtn = document.createElement('button');
     downloadBtn.textContent = 'Download';
     downloadBtn.className = 'generate-btn';
@@ -180,15 +135,12 @@ function saveToHistory(resultUrl, prompt) {
     
     generationHistory.unshift(historyItem);
     
-    // Keep only last 20 items
     if (generationHistory.length > 20) {
         generationHistory = generationHistory.slice(0, 20);
     }
     
-    // Save to localStorage
     localStorage.setItem('generationHistory', JSON.stringify(generationHistory));
     
-    // Update UI
     renderHistory();
 }
 
@@ -221,12 +173,11 @@ function renderHistory() {
 }
 
 function loadFromHistory(item) {
-    // Switch to the correct mode
+    
     switchMode(item.type);
     
-    // Set the prompt
     promptInput.value = item.prompt;
     
-    // Display the result
     displayResult(item.url, item.prompt);
+
 }
